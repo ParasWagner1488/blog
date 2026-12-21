@@ -1,5 +1,8 @@
 .env
+.env.*
+!.env.example
 .venv/
+ll_env/
 venv/
 __pycache__/
 *.pyc
