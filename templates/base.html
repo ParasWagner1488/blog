@@ -1,0 +1,21 @@
+{% load bootstrap4 %}
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На полях</title>{% bootstrap_css %}
+<style>
+body{background:#f6f6f1;color:#202936;overflow-wrap:anywhere}
+nav,main{max-width:860px;margin:auto;padding:1rem}
+nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+a,.btn-link{color:#953b23}
+.btn-primary,.btn-primary:hover{background:#953b23;border-color:#953b23}
+h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.04em;margin:1.6rem 0}
+article{background:white;border-radius:14px;padding:1.5rem;margin:1rem 0;border:1px solid #deded7}
+h2{font-size:1.5rem}small{color:#586474}p{line-height:1.7}
+</style></head><body>
+<header class="bg-white border-bottom"><nav>
+<a class="mr-auto h5 mb-0" href="/">На полях</a>
+{% if user.is_authenticated %}<strong>{{ user.username }}</strong>
+<form method="post" action="/users/logout/">{% csrf_token %}<button class="btn btn-outline-secondary">Выйти</button></form>
+{% else %}<a href="/users/login/">Войти</a><a class="btn btn-primary" href="/users/register/">Регистрация</a>{% endif %}
+</nav></header><main>{% block content %}{% endblock %}</main>
+{% bootstrap_javascript jquery='full' %}</body></html>

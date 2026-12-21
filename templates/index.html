@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% load bootstrap4 %}{% block content %}
+<h1>Публикации</h1>
+{% if user.is_authenticated %}<a class="btn btn-primary" href="/posts/new/">Новая публикация</a>{% endif %}
+{% for post in posts %}<article><small>{{ post.owner }} · {{ post.date_added|date:"d.m.Y H:i" }}</small>
+<h2 class="mt-2">{{ post.title }}</h2>{{ post.text|linebreaks }}
+{% if user == post.owner %}<a href="/posts/{{ post.pk }}/edit/">Изменить</a>{% endif %}</article>
+{% empty %}<p>Публикаций пока нет.</p>{% endfor %}
+{% endblock %}

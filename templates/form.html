@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% load bootstrap4 %}{% block content %}
+<h1>{{ heading }}</h1><article><form method="post">{% csrf_token %}
+{% bootstrap_form form %}<input type="hidden" name="next" value="{{ next }}">
+<button class="btn btn-primary">Продолжить</button> <a href="/">На главную</a></form></article>
+{% endblock %}
